@@ -1,4 +1,4 @@
-// AUTO-GENERATED from pricing.js + offer.js + voucher.js + worker/main.js – 2026-11-30T13:13:25.498Z
+// AUTO-GENERATED from pricing.js + offer.js + voucher.js + worker/main.js – 2026-11-30T14:34:06.586Z
 // PORA – pravidlá cenotvorby (ceny bez DPH). Rovnaké pre bývanie, gastro aj komerciu.
 // Zdroj: Tom, 5. 10. 2026.
 const VAT = 0.23;
@@ -363,6 +363,13 @@ function mdLite(t) {
 }
 
 const MAIL_EXT = { 'application/pdf': 'pdf', 'image/png': 'png', 'image/jpeg': 'jpg' };
+function srcLabel(s) {
+  s = String(s || '');
+  if (/gclid=|gbraid=|wbraid=/.test(s)) return 'Google Ads (platená reklama) – ' + s;
+  if (/utm_|ref=/.test(s)) return s;
+  return s ? s : 'neznámy (priamo, Google vyhľadávanie bez reklamy alebo iný odkaz)';
+}
+
 async function sendBrief(env, o, offer, transcript) {
   const msgs = (Array.isArray(transcript) ? transcript : []).filter((m) => (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string');
   const files = [], skipped = []; let total = 0;
@@ -385,10 +392,11 @@ async function sendBrief(env, o, offer, transcript) {
   const body = `<div style="font:14px/1.5 sans-serif;max-width:760px">
     <p style="font:15px sans-serif">Interný výcuc z chatu k cenovej ponuke č. <b>${escH(o.number)}</b>. Odpoveď na tento e-mail ide priamo klientovi (${escH(o.email)}).</p>
     ${brief ? mdLite(brief) : '<p><i>Automatické zhrnutie sa nepodarilo vytvoriť, nižšie je celý rozhovor.</i></p>'}
+    <p style="font:14px sans-serif;margin:14px 0 0"><b>Zdroj návštevy:</b> ${escH(srcLabel(o.src))}</p>
     <h3 style="font:700 15px sans-serif;margin:18px 0 6px">Údaje v ponuke</h3>${ownerSummary(o, offer)}
     <h3 style="font:700 15px sans-serif;margin:22px 0 6px">Prílohy od klienta</h3><p>${files.length ? files.map((f) => escH(f.name)).join(', ') + ' (v prílohe tohto e-mailu)' : 'žiadne'}${skipped.length ? '<br>Nepriložené (veľkosť alebo formát): ' + skipped.map(escH).join(', ') : ''}</p>
     <h3 style="font:700 15px sans-serif;margin:22px 0 6px">Celý rozhovor</h3><div style="border-left:3px solid #D1FF05;padding-left:12px">${chatHtml || '<p>—</p>'}</div></div>`;
-  const mail = { to: env.OWNER_EMAIL, replyTo: o.email, subject: `[Dopyt] CP ${o.number} – ${who}, ${roundArea(o.area_m2)} m² – výcuc z chatu a podklady`, htmlBody: body };
+  const mail = { to: env.OWNER_EMAIL, replyTo: o.email, subject: `[Dopyt]${/gclid=|gbraid=|wbraid=/.test(String(o.src || '')) ? ' [Google Ads]' : ''} CP ${o.number} – ${who}, ${roundArea(o.area_m2)} m² – výcuc z chatu a podklady`, htmlBody: body };
   try { await sendMail(env, { ...mail, ...(files.length ? { attachments: files } : {}) }); }
   catch (e) { if (!files.length) throw e; await sendMail(env, { ...mail, htmlBody: body + '<p style="color:#b00">Prílohy klienta sa nepodarilo pripojiť k e-mailu.</p>' }); }
 }
@@ -422,7 +430,7 @@ async function runTool(env, name, input, ctx) {
     if (!isEmail(input.email)) return { error: 'Neplatný e-mail.' };
     if (!(input.area_m2 > 0)) return { error: 'Chýba výmera.' };
     if (ctx.submitted) return { status: 'Ponuka z tohto rozhovoru je už prijatá. Neodosielaj znova.' };
-    const data = { ...input }; delete data.number; delete data.date;
+    const data = { ...input }; delete data.number; delete data.date; data.src = ctx.src || '';
     const autoNow = String(env.AUTO_SEND).toLowerCase() === 'true' && !quote({ need: data.need, m2: data.area_m2 }).needsApproval;
     ctx.submitted = autoNow ? 'sent' : 'pending';
     data.number = offerNumber();
@@ -583,7 +591,7 @@ async function chat(req, env, url, ectx) {
   while (hist[0] && hist[0].role !== 'user') hist.shift();
   // cache: posledný blok so súborom (aby sa pôdorys neplatil v každom kroku naplno)
   for (let i = hist.length - 1; i >= 0; i--) { if (Array.isArray(hist[i].content)) { hist[i].content[0].cache_control = { type: 'ephemeral' }; break; } }
-  const ctx = { origin: url.origin, submitted: body.submitted ? 'pending' : null, wait: (p) => ectx.waitUntil(p), transcript: Array.isArray(body.messages) ? body.messages.slice(-MAX_TURNS) : [] };
+  const ctx = { src: String(body.src || '').slice(0, 300), origin: url.origin, submitted: body.submitted ? 'pending' : null, wait: (p) => ectx.waitUntil(p), transcript: Array.isArray(body.messages) ? body.messages.slice(-MAX_TURNS) : [] };
   const messages = hist; let text = '';
   try {
     for (let i = 0; i < 5; i++) {
