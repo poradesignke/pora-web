@@ -100,7 +100,7 @@ export function offerHTML(d, A) {
   <p>V cene nie sú zahrnuté stavebné práce ani jednotlivé profesné projekty (napr. architektúra, elektro, plyn, statika, zdravotechnika), búracie práce, dovoz, odvoz a materiál. Tieto položky sa oceňujú individuálne na základe obhliadky priestoru a aktuálnych trhových cien, ktoré sa môžu v čase meniť.</p>
   <p>Uvedené termíny sú orientačné a závisia od včasnej súčinnosti klienta a od dodacích lehôt tretích strán (dodávatelia, výrobcovia, remeselníci).</p>
   <p class="g">Cestovné náklady hradí klient podľa skutočného počtu výjazdov. Štandardná sadzba je 18 €/hod. + 0,50 €/km. Cena zahŕňa PHM, diaľničné poplatky a amortizáciu vozidla. Uvedené platí pre projekty realizované mimo Košíc.</p></div>
-  <h2 class="mt">SÚHLAS A DOPLŇUJÚCE USTANOVENIA</h2><div class="cond"><p>Akceptáciou cenovej ponuky udeľujete spoločnosti PORA s. r. o. súhlas na vyhotovovanie a zverejňovanie foto a video dokumentácie diela na účely marketingovej komunikácie, v súlade s autorským zákonom č. 185/2015 Z. z. (Autorský zákon)</p></div>
+  <h2 class="mt">SÚHLAS A DOPLŇUJÚCE USTANOVENIA</h2><div class="cond"><p>Akceptáciou cenovej ponuky udeľujete spoločnosti PORA s. r. o. súhlas na vyhotovovanie a zverejňovanie foto a video dokumentácie diela na účely marketingovej komunikácie, v súlade s autorským zákonom č. 185/2015 Z. z.</p></div>
   ${foot(n, A)}</section>`);
 
   return `<!doctype html><html lang="sk"><head><meta charset="utf-8"><title>Cenová ponuka ${esc(d.number)} – PORA</title><style>
