@@ -9,7 +9,7 @@ Key facts:
 - Languages: Slovak, English
 - Team: Tomáš Potočiar (CEO, founder); Mgr. art. Daniel Csúz (COO, Head of design); Mgr. art. Katarína Csúzová, ArtD. (Senior designer)
 - Instagram: https://www.instagram.com/pora_atelier/ · Facebook: https://www.facebook.com/poradizajn/
-- Pricing (excl. VAT): Mini package €2,490 (one room / up to 20 m²); Variant 1 "Design" €4,990 (up to 100 m²); Variant 2 "Realisation" from €15,000 depending on project scope (design + construction documents + author's supervision); interior consultations €500/hour; larger homes and commercial spaces quoted individually.
+- Pricing (excl. VAT): Mini package €2,490 (one room / up to 20 m²); Variant 1 "Design" €4,990 (up to 100 m², including basic dimensioning, simple electrical and plumbing schedules and technical documents for joinery); Variant 2 "Realisation" from €15,000 depending on project scope (design + author's supervision + coordination of trades); interior consultations €500/hour; larger homes and commercial spaces quoted individually.
 - Scope note: PORA delivers interior design and construction documents for craftsmen ("podklady k realizácii"); it does not prepare building-permit or full architectural design documentation itself – full architectural design of houses and apartments is arranged in cooperation with a partner architecture studio.
 - Private clients are never named; private homes are listed as PROJECT 01–16.
 
@@ -113,7 +113,7 @@ The Mini package costs €2,490 (one room or a space up to 20 m²), Variant 1 �
 Yes. The studio is based in Košice, Slovakia; we work in person across Slovakia and design online for clients anywhere in the world – consultations, visualisations and documents can all be delivered remotely.
 
 ### What do I get as part of the interior design?
-Depending on the variant: measuring of the space, layout design, photorealistic visualisations, material selection and a product list. Variant 2 also includes construction documents for craftsmen (electrical and plumbing layouts, joinery specifications, production drawings) and author’s supervision on site.
+Depending on the variant: measuring of the space, layout design, photorealistic visualisations, material selection and a product list. Variant 1 and Variant 2 both include basic dimensioning, simple electrical and plumbing schedules and technical documents for joinery, which the supplier must always verify by measuring on site before work starts. Variant 2 adds author’s supervision on site and coordination of the trades. Separate engineering designs, such as electrical or plumbing, can be ordered additionally if needed.
 
 ### Do you also prepare building permit or construction design documentation?
 No – our service is interior design, and we deliver construction documents for craftsmen and suppliers. Full architectural design of houses and apartments can be arranged in cooperation with our partner architecture studio.
@@ -138,7 +138,7 @@ Balík Mini stojí 2 490 € (jedna miestnosť alebo priestor do 20 m²), Varian
 Áno. Štúdio sídli v Košiciach, osobne pracujeme po celom Slovensku a online navrhujeme pre klientov kdekoľvek na svete – konzultácie, vizualizácie aj podklady dodáme na diaľku.
 
 ### Čo dostanem v rámci návrhu interiéru?
-Podľa zvoleného variantu: zameranie priestoru, dispozičné riešenie, fotorealistické vizualizácie, výber materiálov a produktový list. Vo Variante 2 aj podklady k realizácii (schémy elektroinštalácie a vody, stolárske špecifikácie, výrobné výkresy) a autorský dozor na stavbe.
+Podľa zvoleného variantu: zameranie priestoru, dispozičné riešenie, fotorealistické vizualizácie, výber materiálov a produktový list. Variant 1 aj Variant 2 obsahujú základné kótovanie, jednoduché výkazy pre elektro a vodu a technické podklady pre stolársku výrobu, ktoré musí dodávateľská firma pred začatím prác vždy premerať na mieste. Variant 2 pridáva autorský dozor na stavbe a koordináciu profesií. Samostatné projekty profesií, napríklad elektroinštalácie alebo zdravotechniky, sa v prípade potreby objednávajú zvlášť.
 
 ### Vypracujete aj projekt stavby alebo realizačný projekt?
 Nie – naša služba je návrh interiéru a dodávame k nemu podklady k realizácii pre remeselníkov a dodávateľov. Kompletnú projekciu domov a bytov vieme zastrešiť v spolupráci s partnerským projekčným štúdiom.
