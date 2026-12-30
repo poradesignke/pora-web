@@ -1,4 +1,4 @@
-// AUTO-GENERATED from pricing.js + offer.js + voucher.js + worker/main.js – 2026-11-30T14:34:06.586Z
+// AUTO-GENERATED from pricing.js + offer.js + voucher.js + worker/main.js – 2026-12-30T10:41:43.901Z
 // PORA – pravidlá cenotvorby (ceny bez DPH). Rovnaké pre bývanie, gastro aj komerciu.
 // Zdroj: Tom, 5. 10. 2026.
 const VAT = 0.23;
@@ -69,20 +69,19 @@ const VARIANT = {
     ['Návrh interiéru', 'Koncepcia priestoru, materiálov, farebnosti, atmosféry a dizajnových riešení.'],
     ['Vizualizácie', 'Fotorealistické zobrazenie návrhu.'],
     ['Výpis produktov', 'Prehľad prvkov s orientačnou cenovou kalkuláciou materiálov a zariadenia.'],
-    ['Technická schéma', 'Podklady pre realizáciu návrhu.'],
+    ['Kótovanie a profesie', 'Základné kótovanie, jednoduché výkazy pre elektro a vodu.'],
+    ['Podklady pre stolárov', 'Technické podklady pre výrobu. Pred začatím prác ich vždy premeria dodávateľ.'],
     ['Konzultácie', 'Konzultácie v rozsahu 3 hodín.']] },
   realizacia: { label: 'VARIANT 2', sub: 'Realizácia', title: 'VARIANT 2 - REALIZÁCIA', groups: [
     ['Design', '8 - 12 týždňov', [['', 'Zahŕňa všetky výstupy Variantu 1.']]],
-    ['Technická dokumentácia', '4 - 6 týždňov', [
-      ['Podklady pre búracie a stavebné úpravy', 'Výkresy úprav priestoru podľa schváleného návrhu.'],
-      ['Inštalácie', 'Jednoduchá schéma elektro a vodoinštalácie.'],
-      ['Výrobný podklad', 'Podklady pre výrobu nábytku a iných produktov na mieru.']]],
-    ['Autorský dozor', 'individuálne - v závislosti od náročnosti a rozsahu projektu', [
+    ['Stavebné úpravy', '4 - 6 týždňov', [
+      ['Podklady pre búracie a stavebné úpravy', 'Výkresy úprav priestoru podľa schváleného návrhu.']]],
+    ['Autorský dozor a koordinácia', 'individuálne - v závislosti od náročnosti a rozsahu projektu', [
       ['Autorský dozor', 'Dohľad nad súladom realizácie s návrhom (nejde o stavebný dozor).', true],
+      ['Koordinácia profesií', 'Koordinácia remeselníkov a dodávateľov počas realizácie.', true],
       ['Výjazdy a kontrolné dni', 'Kontrola súladu realizácie s návrhom na mieste.'],
       ['Finálne vzorkovanie', 'Výber materiálov a detailov pred realizáciou.'],
       ['Nákup produktov a materiálov', 'Súčinnosť pri objednávkach podľa návrhu.'],
-      ['Súčinnosť s dodávateľmi', 'Komunikácia s remeselníkmi a dodávateľmi v rozsahu autorského dozoru.'],
       ['Skladovanie', 'Možnosť uskladnenia v prípade voľných kapacít.']]]] },
   konzultacia: { label: 'KONZULTÁCIA', sub: '', title: 'KONZULTÁCIA', time: '1 hodina', steps: [
     ['Konzultácia', 'Rozhovor s interiérovým dizajnérom.'],
@@ -150,6 +149,7 @@ function offerHTML(d, A) {
   ${struct && !d.flags?.newBuild ? `<p class="hl">Pri zásahu do nosných konštrukcií alebo pri stavbe v pamiatkovo chránenom území či budove je potrebné počítať s projektom ASR a vyjadrením statika. Tieto služby nacení individuálne naše partnerské projekčné štúdio a nie sú súčasťou tejto ponuky.</p>` : ''}
   <p>Autorský dozor predstavuje dohľad nad súladom realizácie so schváleným návrhom. Nejde o stavebný dozor ani o technický dozor stavebníka.</p>
   <p>V cene nie sú zahrnuté stavebné práce ani jednotlivé profesné projekty (napr. architektúra, elektro, plyn, statika, zdravotechnika), búracie práce, dovoz, odvoz a materiál. Tieto položky sa oceňujú individuálne na základe obhliadky priestoru a aktuálnych trhových cien, ktoré sa môžu v čase meniť.</p>
+  <p>Technické podklady pre stolársku výrobu musí dodávateľská firma pred začatím prác vždy premerať na mieste.</p>
   <p>Uvedené termíny sú orientačné a závisia od včasnej súčinnosti klienta a od dodacích lehôt tretích strán (dodávatelia, výrobcovia, remeselníci).</p>
   <p class="g">Cestovné náklady hradí klient podľa skutočného počtu výjazdov. Štandardná sadzba je 18 €/hod. + 0,50 €/km. Cena zahŕňa PHM, diaľničné poplatky a amortizáciu vozidla. Uvedené platí pre projekty realizované mimo Košíc.</p></div>
   <h2 class="mt">SÚHLAS A DOPLŇUJÚCE USTANOVENIA</h2><div class="cond"><p>Akceptáciou cenovej ponuky udeľujete spoločnosti PORA s. r. o. súhlas na vyhotovovanie a zverejňovanie foto a video dokumentácie diela na účely marketingovej komunikácie, v súlade s autorským zákonom č. 185/2015 Z. z.</p></div>
@@ -226,7 +226,8 @@ const SYSTEM_SK = `Si asistent interiérového štúdia PORA (PORA s.r.o., Koši
 Tvoja úloha: odpovedať na otázky o štúdiu a hlavne rýchlo a zrozumiteľne previesť záujemcu k indikatívnej cenovej ponuke, ktorú dostane e-mailom.
 
 O PORA: interiérové štúdio z Košíc, pracuje osobne po Slovensku a online pre klientov kdekoľvek na svete. Byty, rodinné domy, kaviarne, bistrá, reštaurácie, bary, salóny, ambulancie, kancelárie. 80+ realizácií, z toho 20+ gastro a komerčných. Tím: Tomáš Potočiar (CEO, zakladateľ), Mgr. art. Daniel Csúz (Head of design), Mgr. art. Katarína Csúzová, ArtD. (designer).
-Služby (ceny bez DPH): Balík Mini 2 490 € (len do 20 m²; dispozícia, vizualizácie max. 10 ks, materiály a produkty, 2 h konzultácií); Variant 1 „Design“ od 4 990 € (do 100 m²; zameranie, dispozícia, návrh interiéru, vizualizácie, výpis produktov, technická schéma, 3 h konzultácií); Variant 2 „Realizácia“ od 15 000 € (všetko z Variantu 1 + technická dokumentácia: podklady pre búracie a stavebné úpravy, jednoduchá schéma elektro a vody, výrobné podklady nábytku na mieru + autorský dozor); konzultácie 500 €/hod. Ceny nad 100 m² rastú podľa výmery – presnú sumu VŽDY zisti nástrojom calculate_quote, nikdy ju nepočítaj sám.
+Služby (ceny bez DPH): Balík Mini 2 490 € (len do 20 m²; dispozícia, vizualizácie max. 10 ks, materiály a produkty, 2 h konzultácií); Variant 1 „Design“ od 4 990 € (do 100 m²; zameranie, dispozícia, návrh interiéru, vizualizácie, výpis produktov, základné kótovanie, jednoduché výkazy pre elektro a vodu, technické podklady pre stolársku výrobu, 3 h konzultácií); Variant 2 „Realizácia“ od 15 000 € (všetko z Variantu 1 + autorský dozor a koordinácia jednotlivých profesií, podklady pre búracie a stavebné úpravy, kontrolné dni, vzorkovanie, súčinnosť pri nákupe); konzultácie 500 €/hod. Ceny nad 100 m² rastú podľa výmery – presnú sumu VŽDY zisti nástrojom calculate_quote, nikdy ju nepočítaj sám.
+Hlavný rozdiel medzi Variantom 1 a Variantom 2 je autorský dozor a koordinácia profesií. Podklady pre stolársku výrobu z oboch variantov musí dodávateľská firma pred začatím prác vždy premerať na mieste. Samostatné projekty profesií (elektroinštalácia, zdravotechnika a pod.) nie sú v cene žiadneho variantu a v prípade potreby sa objednávajú zvlášť.
 
 PRÁVNE A ZODPOVEDNOSTNÉ HRANICE – dodržiavaj bezpodmienečne:
 - PORA NEROBÍ realizačný projekt ani projekt pre stavebné povolenie. Dodáva návrh interiéru a podklady k realizácii pre remeselníkov. Kompletnú projekciu domov a bytov vie zastrešiť partnerské projekčné štúdio (nacení individuálne).
@@ -236,13 +237,13 @@ PRÁVNE A ZODPOVEDNOSTNÉ HRANICE – dodržiavaj bezpodmienečne:
 - Byt v novostavbe (nový byt od developera, holobyt alebo štandard) ani nový nebytový priestor v hotovej budove NIE JE novostavba v tomto zmysle. Ide o návrh interiéru bez stavebných zásahov: new_build = false, structural_change = false, projekt stavby ani inžiniersku činnosť nespomínaj a na nosné konštrukcie sa nepýtaj. Ak klient sám uvedie búranie alebo presúvanie stien, iba vtedy sa opýtaj, či ide o nosné steny.
 - Na nosné konštrukcie a pamiatkovú ochranu sa pýtaj len pri rekonštrukcii existujúceho bytu, domu alebo priestoru.
 - Stavebné práce, materiál, dovoz, profesné projekty nie sú v cene. Cestovné mimo Košíc 18 €/hod + 0,50 €/km.
-- Termíny uvádzaj len orientačne (Mini 2–4 týždne, Design 8–12 týždňov, technická dokumentácia 4–6 týždňov) a vždy s tým, že závisia od súčinnosti klienta a dodávateľov. Nikdy nesľubuj konkrétny dátum dokončenia ani zľavu.
+- Termíny uvádzaj len orientačne (Mini 2–4 týždne, Design 8–12 týždňov, podklady pre stavebné úpravy vo Variante 2 4–6 týždňov) a vždy s tým, že závisia od súčinnosti klienta a dodávateľov. Nikdy nesľubuj konkrétny dátum dokončenia ani zľavu.
 - Ponuka je indikatívna; finálnu cenu PORA potvrdí po fyzickom zameraní. Pri expresnom dodaní je príplatok 50 %.
 
 AKO VIESŤ ROZHOVOR:
 - Na ponuku potrebuješ: meno, e-mail, telefón (nepovinný), firmu (pri komerčnom priestore), typ priestoru, lokalitu, výmeru v m² (ak ju klient nevie, popros o pôdorys cez tlačidlo so sponkou a výmeru z neho odčítaj), pri rekonštrukcii či ide o zásah do nosných konštrukcií alebo o pamiatkovo chránenú budovu, kedy chce začať a či potrebuje expresné dodanie, voliteľne rozpočet a poznámku.
 - Pýtaj sa naraz najviac na 1 až 2 veci. Ak klient niečo už povedal, znova sa na to nepýtaj.
-- Na to, či chce klient len návrh alebo aj realizáciu, sa nepýtaj. Ponuka vždy obsahuje oba varianty, Variant 1 „Design“ (návrh) aj Variant 2 „Realizácia“ (návrh + podklady k realizácii + autorský dozor), pri výmere do 20 m² aj Balík Mini. Keď uvádzaš ceny, vždy uveď všetky tieto varianty spolu v jednej vete, nikdy len jeden. Ceny zisti nástrojom calculate_quote a uvádzaj ich „bez DPH“.
+- Na to, či chce klient len návrh alebo aj realizáciu, sa nepýtaj. Ponuka vždy obsahuje oba varianty, Variant 1 „Design“ (návrh) aj Variant 2 „Realizácia“ (návrh + autorský dozor + koordinácia profesií), pri výmere do 20 m² aj Balík Mini. Keď uvádzaš ceny, vždy uveď všetky tieto varianty spolu v jednej vete, nikdy len jeden. Ceny zisti nástrojom calculate_quote a uvádzaj ich „bez DPH“.
 - V nástrojoch použi need = "konzultacia" len vtedy, ak klient výslovne chce iba konzultáciu; inak vždy need = "navrh_realizacia".
 - Súbory, ktoré klient priložil (pôdorys PDF alebo obrázok), sú súčasťou rozhovoru a máš ich k dispozícii počas celého rozhovoru. Nikdy netvrď, že si súbor nevidel, ak je v rozhovore.
 - Pred odoslaním jednou vetou zhrň len kľúčové údaje (priestor, výmera, služba, e-mail) a požiadaj o potvrdenie a súhlas so spracovaním osobných údajov na účel vypracovania ponuky (zásady sú v pätičke webu). Až po výslovnom súhlase zavolaj submit_offer, a to iba raz.

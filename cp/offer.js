@@ -17,20 +17,19 @@ const VARIANT = {
     ['Návrh interiéru', 'Koncepcia priestoru, materiálov, farebnosti, atmosféry a dizajnových riešení.'],
     ['Vizualizácie', 'Fotorealistické zobrazenie návrhu.'],
     ['Výpis produktov', 'Prehľad prvkov s orientačnou cenovou kalkuláciou materiálov a zariadenia.'],
-    ['Technická schéma', 'Podklady pre realizáciu návrhu.'],
+    ['Kótovanie a profesie', 'Základné kótovanie, jednoduché výkazy pre elektro a vodu.'],
+    ['Podklady pre stolárov', 'Technické podklady pre výrobu. Pred začatím prác ich vždy premeria dodávateľ.'],
     ['Konzultácie', 'Konzultácie v rozsahu 3 hodín.']] },
   realizacia: { label: 'VARIANT 2', sub: 'Realizácia', title: 'VARIANT 2 - REALIZÁCIA', groups: [
     ['Design', '8 - 12 týždňov', [['', 'Zahŕňa všetky výstupy Variantu 1.']]],
-    ['Technická dokumentácia', '4 - 6 týždňov', [
-      ['Podklady pre búracie a stavebné úpravy', 'Výkresy úprav priestoru podľa schváleného návrhu.'],
-      ['Inštalácie', 'Jednoduchá schéma elektro a vodoinštalácie.'],
-      ['Výrobný podklad', 'Podklady pre výrobu nábytku a iných produktov na mieru.']]],
-    ['Autorský dozor', 'individuálne - v závislosti od náročnosti a rozsahu projektu', [
+    ['Stavebné úpravy', '4 - 6 týždňov', [
+      ['Podklady pre búracie a stavebné úpravy', 'Výkresy úprav priestoru podľa schváleného návrhu.']]],
+    ['Autorský dozor a koordinácia', 'individuálne - v závislosti od náročnosti a rozsahu projektu', [
       ['Autorský dozor', 'Dohľad nad súladom realizácie s návrhom (nejde o stavebný dozor).', true],
+      ['Koordinácia profesií', 'Koordinácia remeselníkov a dodávateľov počas realizácie.', true],
       ['Výjazdy a kontrolné dni', 'Kontrola súladu realizácie s návrhom na mieste.'],
       ['Finálne vzorkovanie', 'Výber materiálov a detailov pred realizáciou.'],
       ['Nákup produktov a materiálov', 'Súčinnosť pri objednávkach podľa návrhu.'],
-      ['Súčinnosť s dodávateľmi', 'Komunikácia s remeselníkmi a dodávateľmi v rozsahu autorského dozoru.'],
       ['Skladovanie', 'Možnosť uskladnenia v prípade voľných kapacít.']]]] },
   konzultacia: { label: 'KONZULTÁCIA', sub: '', title: 'KONZULTÁCIA', time: '1 hodina', steps: [
     ['Konzultácia', 'Rozhovor s interiérovým dizajnérom.'],
@@ -98,6 +97,7 @@ export function offerHTML(d, A) {
   ${struct && !d.flags?.newBuild ? `<p class="hl">Pri zásahu do nosných konštrukcií alebo pri stavbe v pamiatkovo chránenom území či budove je potrebné počítať s projektom ASR a vyjadrením statika. Tieto služby nacení individuálne naše partnerské projekčné štúdio a nie sú súčasťou tejto ponuky.</p>` : ''}
   <p>Autorský dozor predstavuje dohľad nad súladom realizácie so schváleným návrhom. Nejde o stavebný dozor ani o technický dozor stavebníka.</p>
   <p>V cene nie sú zahrnuté stavebné práce ani jednotlivé profesné projekty (napr. architektúra, elektro, plyn, statika, zdravotechnika), búracie práce, dovoz, odvoz a materiál. Tieto položky sa oceňujú individuálne na základe obhliadky priestoru a aktuálnych trhových cien, ktoré sa môžu v čase meniť.</p>
+  <p>Technické podklady pre stolársku výrobu musí dodávateľská firma pred začatím prác vždy premerať na mieste.</p>
   <p>Uvedené termíny sú orientačné a závisia od včasnej súčinnosti klienta a od dodacích lehôt tretích strán (dodávatelia, výrobcovia, remeselníci).</p>
   <p class="g">Cestovné náklady hradí klient podľa skutočného počtu výjazdov. Štandardná sadzba je 18 €/hod. + 0,50 €/km. Cena zahŕňa PHM, diaľničné poplatky a amortizáciu vozidla. Uvedené platí pre projekty realizované mimo Košíc.</p></div>
   <h2 class="mt">SÚHLAS A DOPLŇUJÚCE USTANOVENIA</h2><div class="cond"><p>Akceptáciou cenovej ponuky udeľujete spoločnosti PORA s. r. o. súhlas na vyhotovovanie a zverejňovanie foto a video dokumentácie diela na účely marketingovej komunikácie, v súlade s autorským zákonom č. 185/2015 Z. z.</p></div>
