@@ -1,24 +1,28 @@
-// AUTO-GENERATED from pricing.js + offer.js + voucher.js + worker/main.js – 2026-12-30T10:41:43.901Z
+// AUTO-GENERATED from pricing.js + offer.js + voucher.js + worker/main.js – 2026-12-30T10:49:47.292Z
 // PORA – pravidlá cenotvorby (ceny bez DPH). Rovnaké pre bývanie, gastro aj komerciu.
-// Zdroj: Tom, 5. 10. 2026.
+// Zdroj: Tom, 5. 10. 2026; nové ceny od 1. 1. 2027: Tom, 30. 12. 2026.
+// Ceny sa prepnú samy 1. 1. 2027 o 00:00 (Bratislava) – podľa dátumu ponuky.
+const PRICES_2027_FROM = Date.parse('2027-01-01T00:00:00+01:00');
+const is2027 = (at) => { const t = at ? new Date(at).getTime() : Date.now(); return (Number.isNaN(t) ? Date.now() : t) >= PRICES_2027_FROM; };
 const VAT = 0.23;
 
 const roundArea = (m2) => Math.round(Number(m2)); // 205,4 -> 205 ; 205,5 -> 206
 
-function priceMini(m2) {
-  return roundArea(m2) <= 20 ? 2490 : null; // nad 20 m² sa Mini neponúka
+function priceMini(m2, at) {
+  return roundArea(m2) <= 20 ? (is2027(at) ? 2990 : 2490) : null; // nad 20 m² sa Mini neponúka
 }
 
-function priceDesign(m2) {
+function priceDesign(m2, at) {
   const a = roundArea(m2);
-  let p = 4990;                                   // do 100 m²
+  let p = is2027(at) ? 5590 : 4990;                                // do 100 m²
   if (a > 100) p += (Math.min(a, 200) - 100) * 25; // 101–200 m²: +25 €/m²
   if (a > 200) p += (a - 200) * 10;                // nad 200 m²: +10 €/m²
   return p;
 }
 
-function priceRealizacia(m2) {
+function priceRealizacia(m2, at) {
   const a = roundArea(m2);
+  if (is2027(at)) return a <= 200 ? 9950 : null;   // od 2027: do 200 m² 9 950 €, nad 200 m² vždy individuálne
   if (a <= 250) return 15000;
   if (a <= 400) return 20000;
   return null;                                     // nad 400 m²: individuálne (schvaľuje Tom)
@@ -37,12 +41,12 @@ function pickVariants(need, m2) {
   return v;
 }
 
-function quote({ need, m2, consultHours = 1 }) {
+function quote({ need, m2, consultHours = 1, at }) {
   const a = roundArea(m2);
   const rows = pickVariants(need, a).map((k) => {
-    const net = k === 'mini' ? priceMini(a)
-      : k === 'design' ? priceDesign(a)
-      : k === 'realizacia' ? priceRealizacia(a)
+    const net = k === 'mini' ? priceMini(a, at)
+      : k === 'design' ? priceDesign(a, at)
+      : k === 'realizacia' ? priceRealizacia(a, at)
       : PRICE_KONZULTACIA * consultHours;
     return { key: k, m2: k === 'konzultacia' ? null : a, net, gross: net == null ? null : Math.round(net * (1 + VAT) * 100) / 100 };
   });
@@ -257,6 +261,14 @@ AKO VIESŤ ROZHOVOR:
 - Kontakt (info@pora.sk, +421 903 494 977) uveď len vtedy, keď sa naň klient pýta.
 - Neodpovedaj na témy nesúvisiace so štúdiom; nežiadaj citlivé údaje (rodné číslo, údaje o karte).`;
 
+// Od 1. 1. 2027 platia nové ceny – prepne sa samo podľa dátumu.
+const systemSk = () => !is2027() ? SYSTEM_SK : SYSTEM_SK
+  .replace('Balík Mini 2 490 €', 'Balík Mini 2 990 €')
+  .replace('od 4 990 €', 'od 5 590 €')
+  .replace('Variant 2 „Realizácia“ od 15 000 € (', 'Variant 2 „Realizácia“ 9 950 € (pre výmeru do 200 m², nad 200 m² sa cena vždy určuje individuálne; ')
+  .replace('Ceny nad 100 m² rastú podľa výmery', 'Cena Variantu 1 nad 100 m² rastie podľa výmery')
+  + '\n\nCENY OD 1. 1. 2027: platia len ceny uvedené vyššie. Vianočný voucher a ceny roku 2026 už nie sú v ponuke. Kto má vystavený voucher s kódom, môže ho uplatniť do 31. 3. 2027 cez info@pora.sk; ceny z roku 2026 inak nesľubuj. Pri výmere nad 200 m² povedz, že Variant 2 štúdio nacení individuálne a ponuka preto príde spravidla do jedného pracovného dňa.';
+
 const TOOLS = [
   { name: 'calculate_quote', description: 'Vypočíta ceny variantov podľa pravidiel PORA. Použi vždy, keď uvádzaš konkrétnu cenu.',
     input_schema: { type: 'object', properties: {
@@ -303,7 +315,7 @@ function buildOffer(o) {
   const area = roundArea(o.area_m2);
   const what = o.project_type_text ? o.project_type_text : TYPE_LABEL[o.project_type] || 'interiéru';
   const who = o.company || o.client_name;
-  return { number: o.number, date: o.date, projectName: `Návrh ${what} ${area} m² – ${who}`, quote: quote({ need: o.need, m2: area }), flags: { structural: !!o.structural_change || !!o.new_build, heritage: !!o.heritage, newBuild: !!o.new_build } };
+  return { number: o.number, date: o.date, projectName: `Návrh ${what} ${area} m² – ${who}`, quote: quote({ need: o.need, m2: area, at: o.date }), flags: { structural: !!o.structural_change || !!o.new_build, heritage: !!o.heritage, newBuild: !!o.new_build } };
 }
 
 async function renderPdf(env, offer) { return renderHtmlPdf(env, offerHTML(offer, ASSETS), { format: 'a4', printBackground: true, preferCSSPageSize: true }); }
@@ -415,7 +427,7 @@ async function processOffer(env, o, origin) {
   const token = await sign(env, { o, exp: Date.now() + 30 * 864e5 });
   const link = `${origin}/approve?t=${token}`;
   await sendMail(env, { to: env.OWNER_EMAIL, replyTo: o.email, subject: `[Na schválenie] CP ${o.number} – ${o.company || o.client_name}, ${roundArea(o.area_m2)} m²`,
-    htmlBody: `<p style="font:15px sans-serif">Asistent na webe pripravil novú indikatívnu ponuku. PDF je v prílohe.${offer.quote.needsApproval ? '<br><b>Pozor: výmera nad 400 m² – Realizácia je „individuálne“, klientovi ju najprv nacenite.</b>' : ''}</p>${ownerSummary(o, offer)}
+    htmlBody: `<p style="font:15px sans-serif">Asistent na webe pripravil novú indikatívnu ponuku. PDF je v prílohe.${offer.quote.needsApproval ? '<br><b>Pozor: výmera nad ${is2027(o.date) ? 200 : 400} m² – Realizácia je „individuálne“, klientovi ju najprv nacenite.</b>' : ''}</p>${ownerSummary(o, offer)}
     <p style="font:15px sans-serif;margin-top:18px"><a href="${link}" style="background:#D1FF05;color:#111;padding:12px 18px;border-radius:999px;text-decoration:none;font-weight:700">Skontrolovať a odoslať klientovi →</a></p>
     <p style="font:13px sans-serif;color:#666">Ak ponuku chcete upraviť, neodosielajte ju cez tlačidlo – odpovedzte klientovi priamo (odpoveď na tento e-mail ide klientovi).</p>`, attachments: att });
   return 'pending';
@@ -596,7 +608,7 @@ async function chat(req, env, url, ectx) {
   const messages = hist; let text = '';
   try {
     for (let i = 0; i < 5; i++) {
-      const res = await anthropic(env, { model: MODEL, max_tokens: 3000, thinking: { type: 'between_tools' }, output_config: { effort: 'medium' }, system: [{ type: 'text', text: SYSTEM_SK, cache_control: { type: 'ephemeral' } }, ...(Date.now() < Date.parse('2027-01-01T00:00:00+01:00') ? [{ type: 'text', text: XMAS }] : []), { type: 'text', text: body.lang === 'en' ? 'JAZYK: klient je na ANGLICKEJ verzii webu. Odpovedaj výhradne po anglicky – aj na krátke alebo nejednoznačné správy (ok, yes, thanks). Prepni na iný jazyk iba vtedy, keď klient napíše celú vetu v tom jazyku.' : 'JAZYK: klient je na SLOVENSKEJ verzii webu. Odpovedaj po slovensky – aj na krátke alebo nejednoznačné správy (ok, áno). Prepni na iný jazyk iba vtedy, keď klient napíše celú vetu v tom jazyku.' }], tools: TOOLS, messages });
+      const res = await anthropic(env, { model: MODEL, max_tokens: 3000, thinking: { type: 'between_tools' }, output_config: { effort: 'medium' }, system: [{ type: 'text', text: systemSk(), cache_control: { type: 'ephemeral' } }, ...(Date.now() < Date.parse('2027-01-01T00:00:00+01:00') ? [{ type: 'text', text: XMAS }] : []), { type: 'text', text: body.lang === 'en' ? 'JAZYK: klient je na ANGLICKEJ verzii webu. Odpovedaj výhradne po anglicky – aj na krátke alebo nejednoznačné správy (ok, yes, thanks). Prepni na iný jazyk iba vtedy, keď klient napíše celú vetu v tom jazyku.' : 'JAZYK: klient je na SLOVENSKEJ verzii webu. Odpovedaj po slovensky – aj na krátke alebo nejednoznačné správy (ok, áno). Prepni na iný jazyk iba vtedy, keď klient napíše celú vetu v tom jazyku.' }], tools: TOOLS, messages });
       text = res.content.filter((b) => b.type === 'text').map((b) => b.text).join('\n').trim();
       if (res.stop_reason === 'tool_use') text = '';
       if (res.stop_reason !== 'tool_use') break;

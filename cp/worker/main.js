@@ -45,6 +45,14 @@ AKO VIESŤ ROZHOVOR:
 - Kontakt (info@pora.sk, +421 903 494 977) uveď len vtedy, keď sa naň klient pýta.
 - Neodpovedaj na témy nesúvisiace so štúdiom; nežiadaj citlivé údaje (rodné číslo, údaje o karte).`;
 
+// Od 1. 1. 2027 platia nové ceny – prepne sa samo podľa dátumu.
+const systemSk = () => !is2027() ? SYSTEM_SK : SYSTEM_SK
+  .replace('Balík Mini 2 490 €', 'Balík Mini 2 990 €')
+  .replace('od 4 990 €', 'od 5 590 €')
+  .replace('Variant 2 „Realizácia“ od 15 000 € (', 'Variant 2 „Realizácia“ 9 950 € (pre výmeru do 200 m², nad 200 m² sa cena vždy určuje individuálne; ')
+  .replace('Ceny nad 100 m² rastú podľa výmery', 'Cena Variantu 1 nad 100 m² rastie podľa výmery')
+  + '\n\nCENY OD 1. 1. 2027: platia len ceny uvedené vyššie. Vianočný voucher a ceny roku 2026 už nie sú v ponuke. Kto má vystavený voucher s kódom, môže ho uplatniť do 31. 3. 2027 cez info@pora.sk; ceny z roku 2026 inak nesľubuj. Pri výmere nad 200 m² povedz, že Variant 2 štúdio nacení individuálne a ponuka preto príde spravidla do jedného pracovného dňa.';
+
 const TOOLS = [
   { name: 'calculate_quote', description: 'Vypočíta ceny variantov podľa pravidiel PORA. Použi vždy, keď uvádzaš konkrétnu cenu.',
     input_schema: { type: 'object', properties: {
@@ -91,7 +99,7 @@ function buildOffer(o) {
   const area = roundArea(o.area_m2);
   const what = o.project_type_text ? o.project_type_text : TYPE_LABEL[o.project_type] || 'interiéru';
   const who = o.company || o.client_name;
-  return { number: o.number, date: o.date, projectName: `Návrh ${what} ${area} m² – ${who}`, quote: quote({ need: o.need, m2: area }), flags: { structural: !!o.structural_change || !!o.new_build, heritage: !!o.heritage, newBuild: !!o.new_build } };
+  return { number: o.number, date: o.date, projectName: `Návrh ${what} ${area} m² – ${who}`, quote: quote({ need: o.need, m2: area, at: o.date }), flags: { structural: !!o.structural_change || !!o.new_build, heritage: !!o.heritage, newBuild: !!o.new_build } };
 }
 
 async function renderPdf(env, offer) { return renderHtmlPdf(env, offerHTML(offer, ASSETS), { format: 'a4', printBackground: true, preferCSSPageSize: true }); }
@@ -203,7 +211,7 @@ async function processOffer(env, o, origin) {
   const token = await sign(env, { o, exp: Date.now() + 30 * 864e5 });
   const link = `${origin}/approve?t=${token}`;
   await sendMail(env, { to: env.OWNER_EMAIL, replyTo: o.email, subject: `[Na schválenie] CP ${o.number} – ${o.company || o.client_name}, ${roundArea(o.area_m2)} m²`,
-    htmlBody: `<p style="font:15px sans-serif">Asistent na webe pripravil novú indikatívnu ponuku. PDF je v prílohe.${offer.quote.needsApproval ? '<br><b>Pozor: výmera nad 400 m² – Realizácia je „individuálne“, klientovi ju najprv nacenite.</b>' : ''}</p>${ownerSummary(o, offer)}
+    htmlBody: `<p style="font:15px sans-serif">Asistent na webe pripravil novú indikatívnu ponuku. PDF je v prílohe.${offer.quote.needsApproval ? '<br><b>Pozor: výmera nad ${is2027(o.date) ? 200 : 400} m² – Realizácia je „individuálne“, klientovi ju najprv nacenite.</b>' : ''}</p>${ownerSummary(o, offer)}
     <p style="font:15px sans-serif;margin-top:18px"><a href="${link}" style="background:#D1FF05;color:#111;padding:12px 18px;border-radius:999px;text-decoration:none;font-weight:700">Skontrolovať a odoslať klientovi →</a></p>
     <p style="font:13px sans-serif;color:#666">Ak ponuku chcete upraviť, neodosielajte ju cez tlačidlo – odpovedzte klientovi priamo (odpoveď na tento e-mail ide klientovi).</p>`, attachments: att });
   return 'pending';
@@ -384,7 +392,7 @@ async function chat(req, env, url, ectx) {
   const messages = hist; let text = '';
   try {
     for (let i = 0; i < 5; i++) {
-      const res = await anthropic(env, { model: MODEL, max_tokens: 3000, thinking: { type: 'between_tools' }, output_config: { effort: 'medium' }, system: [{ type: 'text', text: SYSTEM_SK, cache_control: { type: 'ephemeral' } }, ...(Date.now() < Date.parse('2027-01-01T00:00:00+01:00') ? [{ type: 'text', text: XMAS }] : []), { type: 'text', text: body.lang === 'en' ? 'JAZYK: klient je na ANGLICKEJ verzii webu. Odpovedaj výhradne po anglicky – aj na krátke alebo nejednoznačné správy (ok, yes, thanks). Prepni na iný jazyk iba vtedy, keď klient napíše celú vetu v tom jazyku.' : 'JAZYK: klient je na SLOVENSKEJ verzii webu. Odpovedaj po slovensky – aj na krátke alebo nejednoznačné správy (ok, áno). Prepni na iný jazyk iba vtedy, keď klient napíše celú vetu v tom jazyku.' }], tools: TOOLS, messages });
+      const res = await anthropic(env, { model: MODEL, max_tokens: 3000, thinking: { type: 'between_tools' }, output_config: { effort: 'medium' }, system: [{ type: 'text', text: systemSk(), cache_control: { type: 'ephemeral' } }, ...(Date.now() < Date.parse('2027-01-01T00:00:00+01:00') ? [{ type: 'text', text: XMAS }] : []), { type: 'text', text: body.lang === 'en' ? 'JAZYK: klient je na ANGLICKEJ verzii webu. Odpovedaj výhradne po anglicky – aj na krátke alebo nejednoznačné správy (ok, yes, thanks). Prepni na iný jazyk iba vtedy, keď klient napíše celú vetu v tom jazyku.' : 'JAZYK: klient je na SLOVENSKEJ verzii webu. Odpovedaj po slovensky – aj na krátke alebo nejednoznačné správy (ok, áno). Prepni na iný jazyk iba vtedy, keď klient napíše celú vetu v tom jazyku.' }], tools: TOOLS, messages });
       text = res.content.filter((b) => b.type === 'text').map((b) => b.text).join('\n').trim();
       if (res.stop_reason === 'tool_use') text = '';
       if (res.stop_reason !== 'tool_use') break;
