@@ -25,37 +25,37 @@ details p{color:#DDDAE0;margin:10px 0 0}
 L = {
  'sk': dict(home='/', cp='/#ponuka', cpbtn='Cenová ponuka na počkanie →', proj='Projekty', projurl='/projekty/', contact='Kontakt',
    cpbox='<b>Cenová ponuka na počkanie:</b> náš AI asistent sa vás na webe spýta na pár vecí a indikatívnu cenovú ponuku v PDF vám hneď pošle e-mailom.',
-   prices_h='Služby a ceny', prices=[('Balík Mini', '2 490 €', 'jedna miestnosť do 20 m² · dispozícia, vizualizácie, výber materiálov'),
-     ('Variant 1 – Design', 'od 4 990 €', 'byt alebo priestor do 100 m² · zameranie, dispozícia, návrh, vizualizácie, výpis produktov, základné podklady pre elektro, vodu a stolárov'),
-     ('Variant 2 – Realizácia', 'od 15 000 €', 'Design + autorský dozor + koordinácia profesií'),
+   prices_h='Služby a ceny', prices=[('Balík Mini', '2 990 €', 'jedna miestnosť do 20 m² · dispozícia, vizualizácie, výber materiálov'),
+     ('Variant 1 – Design', 'od 5 590 €', 'byt alebo priestor do 100 m² · zameranie, dispozícia, návrh, vizualizácie, výpis produktov, základné podklady pre elektro, vodu a stolárov'),
+     ('Variant 2 – Realizácia', '9 950 €', 'do 200 m² · Design + autorský dozor + koordinácia profesií · nad 200 m² individuálne'),
      ('Konzultácia', '500 € / hod', 'osobne alebo online · ceny sú bez DPH')],
    proj_h='Vybrané projekty', faq_h='Časté otázky', more_h='Pôsobíme aj v ďalších mestách', crumb_hub='Interiérový dizajn'),
  'cs': dict(home='/cs/', cp='/en/#ponuka', cpbtn='Cenová nabídka ihned →', proj='Projekty', projurl='/en/projects/', contact='Kontakt',
    cpbox='<b>Cenová nabídka ihned:</b> náš AI asistent se vás na webu zeptá na pár věcí a orientační cenovou nabídku v PDF vám hned pošle e-mailem (asistent komunikuje i česky).',
-   prices_h='Služby a ceny', prices=[('Balíček Mini', '2 490 €', 'jedna místnost do 20 m² · dispozice, vizualizace, výběr materiálů'),
-     ('Varianta 1 – Design', 'od 4 990 €', 'byt nebo prostor do 100 m² · zaměření, dispozice, návrh, vizualizace, seznam produktů, základní podklady pro elektro, vodu a truhláře'),
-     ('Varianta 2 – Realizace', 'od 15 000 €', 'Design + autorský dozor + koordinace profesí'),
+   prices_h='Služby a ceny', prices=[('Balíček Mini', '2 990 €', 'jedna místnost do 20 m² · dispozice, vizualizace, výběr materiálů'),
+     ('Varianta 1 – Design', 'od 5 590 €', 'byt nebo prostor do 100 m² · zaměření, dispozice, návrh, vizualizace, seznam produktů, základní podklady pro elektro, vodu a truhláře'),
+     ('Varianta 2 – Realizace', '9 950 €', 'do 200 m² · Design + autorský dozor + koordinace profesí · nad 200 m² individuálně'),
      ('Konzultace', '500 € / hod', 'osobně nebo online · ceny jsou bez DPH')],
    proj_h='Vybrané projekty', faq_h='Časté dotazy', more_h='Další města', crumb_hub='Česko'),
  'hu': dict(home='/hu/', cp='/en/#ponuka', cpbtn='Azonnali árajánlat →', proj='Projektek', projurl='/en/projects/', contact='Kapcsolat',
    cpbox='<b>Azonnali árajánlat:</b> AI asszisztensünk néhány kérdést tesz fel a weboldalon, majd a tájékoztató árajánlatot PDF-ben azonnal elküldi e-mailben (magyarul is kommunikál).',
-   prices_h='Szolgáltatások és árak', prices=[('Mini csomag', '2 490 €', 'egy helyiség 20 m²-ig · alaprajz, látványtervek, anyagválasztás'),
-     ('1. változat – Design', '4 990 €-tól', 'lakás vagy helyiség 100 m²-ig · felmérés, alaprajz, belsőépítészeti terv, látványtervek, terméklista, alapvető villany-, víz- és asztalosanyagok'),
-     ('2. változat – Kivitelezés', '15 000 €-tól', 'Design + tervezői művezetés + a szakmák koordinálása'),
+   prices_h='Szolgáltatások és árak', prices=[('Mini csomag', '2 990 €', 'egy helyiség 20 m²-ig · alaprajz, látványtervek, anyagválasztás'),
+     ('1. változat – Design', '5 590 €-tól', 'lakás vagy helyiség 100 m²-ig · felmérés, alaprajz, belsőépítészeti terv, látványtervek, terméklista, alapvető villany-, víz- és asztalosanyagok'),
+     ('2. változat – Kivitelezés', '9 950 €', '200 m²-ig · Design + tervezői művezetés + a szakmák koordinálása · 200 m² felett egyedi ajánlat'),
      ('Konzultáció', '500 € / óra', 'személyesen vagy online · az árak ÁFA nélkül értendők')],
    proj_h='Válogatott projektek', faq_h='Gyakori kérdések', more_h='További városok', crumb_hub='Magyarország'),
  'pl': dict(home='/pl/', cp='/en/#ponuka', cpbtn='Wycena od ręki →', proj='Projekty', projurl='/en/projects/', contact='Kontakt',
    cpbox='<b>Wycena od ręki:</b> nasz asystent AI zada na stronie kilka pytań i od razu wyśle orientacyjną wycenę w PDF na Twój e-mail (rozmawia także po polsku).',
-   prices_h='Usługi i ceny', prices=[('Pakiet Mini', '2 490 €', 'jedno pomieszczenie do 20 m² · układ funkcjonalny, wizualizacje, dobór materiałów'),
-     ('Wariant 1 – Design', 'od 4 990 €', 'mieszkanie lub lokal do 100 m² · inwentaryzacja, układ, projekt wnętrza, wizualizacje, lista produktów, podstawowe materiały dla elektryka, hydraulika i stolarza'),
-     ('Wariant 2 – Realizacja', 'od 15 000 €', 'Design + nadzór autorski + koordynacja ekip'),
+   prices_h='Usługi i ceny', prices=[('Pakiet Mini', '2 990 €', 'jedno pomieszczenie do 20 m² · układ funkcjonalny, wizualizacje, dobór materiałów'),
+     ('Wariant 1 – Design', 'od 5 590 €', 'mieszkanie lub lokal do 100 m² · inwentaryzacja, układ, projekt wnętrza, wizualizacje, lista produktów, podstawowe materiały dla elektryka, hydraulika i stolarza'),
+     ('Wariant 2 – Realizacja', '9 950 €', 'do 200 m² · Design + nadzór autorski + koordynacja ekip · powyżej 200 m² wycena indywidualna'),
      ('Konsultacja', '500 € / godz.', 'osobiście lub online · ceny netto (bez VAT)')],
    proj_h='Wybrane projekty', faq_h='Najczęstsze pytania', more_h='Inne miasta', crumb_hub='Polska'),
  'de': dict(home='/de/', cp='/en/#ponuka', cpbtn='Sofort-Angebot →', proj='Projekte', projurl='/en/projects/', contact='Kontakt',
    cpbox='<b>Angebot sofort:</b> Unser KI-Assistent stellt Ihnen auf der Website ein paar Fragen und schickt Ihnen das unverbindliche Richtangebot als PDF sofort per E-Mail (er spricht auch Deutsch).',
-   prices_h='Leistungen und Preise', prices=[('Paket Mini', '2 490 €', 'ein Raum bis 20 m² · Grundriss, Visualisierungen, Materialauswahl'),
-     ('Variante 1 – Design', 'ab 4 990 €', 'Wohnung oder Fläche bis 100 m² · Aufmaß, Grundriss, Entwurf, Visualisierungen, Produktliste, einfache Unterlagen für Elektro, Wasser und Tischler'),
-     ('Variante 2 – Umsetzung', 'ab 15 000 €', 'Design + künstlerische Oberleitung + Koordination der Gewerke'),
+   prices_h='Leistungen und Preise', prices=[('Paket Mini', '2 990 €', 'ein Raum bis 20 m² · Grundriss, Visualisierungen, Materialauswahl'),
+     ('Variante 1 – Design', 'ab 5 590 €', 'Wohnung oder Fläche bis 100 m² · Aufmaß, Grundriss, Entwurf, Visualisierungen, Produktliste, einfache Unterlagen für Elektro, Wasser und Tischler'),
+     ('Variante 2 – Umsetzung', '9 950 €', 'bis 200 m² · Design + künstlerische Oberleitung + Koordination der Gewerke · über 200 m² individuell'),
      ('Beratung', '500 € / Std.', 'persönlich oder online · Preise netto (ohne MwSt.)')],
    proj_h='Ausgewählte Projekte', faq_h='Häufige Fragen', more_h='Weitere Städte', crumb_hub='Österreich'),
 }
@@ -111,7 +111,7 @@ def sk_faq(name, loc, km):
              'Áno, v Košiciach sa stretneme v štúdiu, u vás doma alebo na stavbe. Cestovné v rámci mesta neúčtujeme.'
     return [
      (f'Navrhujete interiéry aj {loc}?', travel),
-     (f'Koľko stojí návrh interiéru {loc}?', 'Ceny sú rovnaké pre celé Slovensko: Balík Mini 2 490 € (do 20 m²), Variant 1 Design od 4 990 € (do 100 m², nad 100 m² podľa výmery) a Variant 2 Realizácia od 15 000 €. Ceny sú bez DPH. Presnú indikatívnu ponuku vám pripraví náš asistent na webe na počkanie.'),
+     (f'Koľko stojí návrh interiéru {loc}?', 'Ceny sú rovnaké pre celé Slovensko: Balík Mini 2 990 € (do 20 m²), Variant 1 Design od 5 590 € (do 100 m², nad 100 m² podľa výmery) a Variant 2 Realizácia 9 950 € (do 200 m², nad 200 m² individuálne). Ceny sú bez DPH. Presnú indikatívnu ponuku vám pripraví náš asistent na webe na počkanie.'),
      ('Ako dlho trvá návrh interiéru?', 'Balík Mini spravidla 2 až 4 týždne, Variant 1 Design 8 až 12 týždňov a technická dokumentácia ďalších 4 až 6 týždňov. Termíny závisia aj od rýchlosti spätnej väzby a od dodávateľov.'),
      ('Robíte aj projekt pre stavebné povolenie?', 'Nie, navrhujeme interiér a dodávame podklady k realizácii pre remeselníkov a autorský dozor. Projekt stavby a vybavenie stavebného povolenia zabezpečí naše partnerské projekčné štúdio, ktoré ho nacení samostatne.'),
     ]
@@ -235,7 +235,7 @@ def ld_service(lang, url, name, desc, area, faq):
          "provider": {"@type": "ProfessionalService", "@id": SITE + "/#org", "name": "PORA", "url": SITE + "/", "telephone": "+421903494977", "email": "info@pora.sk",
                       "address": {"@type": "PostalAddress", "streetAddress": "Námestie osloboditeľov 3/A", "postalCode": "040 01", "addressLocality": "Košice", "addressCountry": "SK"}},
          "areaServed": area, "inLanguage": lang, "url": SITE + url,
-         "offers": {"@type": "AggregateOffer", "priceCurrency": "EUR", "lowPrice": "500", "highPrice": "20000"}},
+         "offers": {"@type": "AggregateOffer", "priceCurrency": "EUR", "lowPrice": "500", "highPrice": "9950"}},
         {"@type": "FAQPage", "inLanguage": lang, "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}]}
 
 URLS = []
@@ -259,7 +259,7 @@ for slug, city, loc, km, local, how in SK:
     URLS.append(url)
 # hub SK
 faq_hub = [('Pracujete po celom Slovensku?', 'Áno. Štúdio máme v Košiciach, ale navrhujeme interiéry na celom Slovensku. Zameranie a kľúčové stretnutia robíme osobne, konzultácie aj online. Cestovné mimo Košíc je 18 € za hodinu a 0,50 € za kilometer.'),
-           ('Koľko stojí interiérový dizajn?', 'Balík Mini 2 490 € (do 20 m²), Variant 1 Design od 4 990 € (do 100 m²), Variant 2 Realizácia od 15 000 €, konzultácia 500 € za hodinu. Ceny sú bez DPH a platia pre byty, domy aj komerčné priestory.'),
+           ('Koľko stojí interiérový dizajn?', 'Balík Mini 2 990 € (do 20 m²), Variant 1 Design od 5 590 € (do 100 m²), Variant 2 Realizácia 9 950 € (do 200 m², nad 200 m² individuálne), konzultácia 500 € za hodinu. Ceny sú bez DPH a platia pre byty, domy aj komerčné priestory.'),
            ('Ako rýchlo dostanem cenovú ponuku?', 'Hneď. Náš AI asistent na webe sa spýta na pár vecí a indikatívnu cenovú ponuku vám pošle e-mailom v PDF. Finálnu cenu potvrdíme po zameraní.'),
            ('Robíte aj gastro a komerčné priestory?', 'Áno, máme za sebou viac ako 20 kaviarní, bistier, reštaurácií, salónov, ambulancií a kancelárií.')]
 desc = 'Interiérový dizajn na celom Slovensku: Bratislava, Košice, Prešov, Žilina, Banská Bystrica, Nitra, Trnava, Trenčín, Poprad a ďalšie. Návrh interiéru bytov, domov a gastro. Cenová ponuka na počkanie.'
@@ -309,7 +309,7 @@ ABROAD = {
          ('Dubaj', 'Pri investičných bytoch v Dubaji, často kupovaných ešte vo výstavbe, pripravíme návrh interiéru a kompletný výpis vybavenia, aby byt po odovzdaní čo najskôr zarábal. Realizáciu na mieste zabezpečí miestna fit-out firma podľa našich podkladov.')],
    faq=[('Musím byť pri návrhu osobne?', 'Nie. Celá spolupráca môže prebiehať online. Stačí pôdorys, fotky alebo video priestoru a pravidelné videohovory.'),
         ('Kto interiér zrealizuje?', 'Miestna firma alebo dodávatelia podľa našich podkladov k realizácii. Odporučíme, na čo si dať pozor, a s realizáciou vieme pomôcť konzultáciami na diaľku.'),
-        ('Koľko stojí návrh apartmánu?', 'Rovnako ako na Slovensku: Balík Mini 2 490 € do 20 m², Variant 1 Design od 4 990 € do 100 m², Variant 2 Realizácia od 15 000 €. Ceny sú bez DPH. Presnú indikatívnu ponuku vám asistent na webe pošle na počkanie.'),
+        ('Koľko stojí návrh apartmánu?', 'Rovnako ako na Slovensku: Balík Mini 2 990 € do 20 m², Variant 1 Design od 5 590 € do 100 m², Variant 2 Realizácia 9 950 € (do 200 m², nad 200 m² individuálne). Ceny sú bez DPH. Presnú indikatívnu ponuku vám asistent na webe pošle na počkanie.'),
         ('Robíte aj apartmány v iných krajinách?', 'Áno, návrh online vieme pripraviť pre apartmán kdekoľvek, napríklad v Taliansku, Španielsku či na Cypre.')],
    area=[{"@type": "Country", "name": "Croatia"}, {"@type": "Country", "name": "United Arab Emirates"}]),
  'cs': dict(url='/cs/interier-apartmanu-v-zahranici/', h1='Interiér apartmánu v Chorvatsku a Dubaji',
@@ -322,7 +322,7 @@ ABROAD = {
          ('Dubaj', 'U investičních bytů v Dubaji, často kupovaných ještě ve výstavbě, připravíme návrh interiéru a kompletní seznam vybavení, aby byt po předání co nejdříve vydělával. Realizaci na místě zajistí místní fit-out firma podle našich podkladů.')],
    faq=[('Musím být u návrhu osobně?', 'Ne. Celá spolupráce může probíhat online. Stačí půdorys, fotky nebo video prostoru a pravidelné videohovory.'),
         ('Kdo interiér zrealizuje?', 'Místní firma nebo dodavatelé podle našich podkladů pro realizaci. Poradíme, na co si dát pozor, a s realizací umíme pomoct konzultacemi na dálku.'),
-        ('Kolik stojí návrh apartmánu?', 'Balíček Mini 2 490 € do 20 m², Varianta 1 Design od 4 990 € do 100 m², Varianta 2 Realizace od 15 000 €. Ceny jsou bez DPH. Přesnou orientační nabídku vám asistent na webu pošle ihned.'),
+        ('Kolik stojí návrh apartmánu?', 'Balíček Mini 2 990 € do 20 m², Varianta 1 Design od 5 590 € do 100 m², Varianta 2 Realizace 9 950 € (do 200 m², nad 200 m² individuálně). Ceny jsou bez DPH. Přesnou orientační nabídku vám asistent na webu pošle ihned.'),
         ('Děláte i apartmány v jiných zemích?', 'Ano, návrh online umíme připravit pro apartmán kdekoli, například v Itálii, Španělsku nebo na Kypru.')],
    area=[{"@type": "Country", "name": "Croatia"}, {"@type": "Country", "name": "United Arab Emirates"}]),
 }
